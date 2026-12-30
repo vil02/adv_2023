@@ -2,8 +2,8 @@
 
 import typing
 
-Position: typing.TypeAlias = tuple[int, int]
-Data: typing.TypeAlias = dict[Position, str]
+type Position = tuple[int, int]
+type Data = dict[Position, str]
 
 
 def parse_input(in_str: str) -> Data:
