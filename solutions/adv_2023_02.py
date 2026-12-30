@@ -11,7 +11,7 @@ _COLORS = list(_LIMITS.keys())
 
 
 def _parse_into_dict(in_str: str) -> dict[str, int]:
-    res = {_: 0 for _ in _COLORS}
+    res = dict.fromkeys(_COLORS, 0)
     for _ in in_str.split(", "):
         num, color = _.split(" ")
         res[color] += int(num)
