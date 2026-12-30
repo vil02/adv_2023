@@ -149,19 +149,31 @@ def test_parse_input():
     ]
 
 
+def _make_param_compute_sym_score(in_str: str | None, input_id: int, expected: int):
+    if in_str is None:
+        return pytest.param(
+            None,
+            None,
+            None,
+            expected,
+            marks=pytest.mark.skip(reason="Input not available"),
+        )
+    return (*sol.parse_input(in_str)[input_id], expected)
+
+
 @pytest.mark.parametrize(
     ("in_img", "in_size_x", "in_size_y", "expected"),
     [
         (_IMG_A, *_SMALL_SIZE, 5),
         (_IMG_B, *_SMALL_SIZE, 400),
-        (*sol.parse_input(_INPUTS.inputs["p"])[0], 9),
-        (*sol.parse_input(_INPUTS.inputs["p"])[1], 400),
-        (*sol.parse_input(_INPUTS.inputs["p"])[2], 1000),
-        (*sol.parse_input(_INPUTS.inputs["p"])[3], 400),
-        (*sol.parse_input(_INPUTS.inputs["p"])[4], 14),
-        (*sol.parse_input(_INPUTS.inputs["p"])[5], 600),
-        (*sol.parse_input(_INPUTS.inputs["p"])[6], 200),
-        (*sol.parse_input(_INPUTS.inputs["p"])[7], 1400),
+        _make_param_compute_sym_score(_INPUTS.inputs["p"], 0, 9),
+        _make_param_compute_sym_score(_INPUTS.inputs["p"], 1, 400),
+        _make_param_compute_sym_score(_INPUTS.inputs["p"], 2, 1000),
+        _make_param_compute_sym_score(_INPUTS.inputs["p"], 3, 400),
+        _make_param_compute_sym_score(_INPUTS.inputs["p"], 4, 14),
+        _make_param_compute_sym_score(_INPUTS.inputs["p"], 5, 600),
+        _make_param_compute_sym_score(_INPUTS.inputs["p"], 6, 200),
+        _make_param_compute_sym_score(_INPUTS.inputs["p"], 7, 1400),
     ],
 )
 def test_compute_sym_score(in_img, in_size_x, in_size_y, expected):
